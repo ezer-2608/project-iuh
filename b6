@@ -1,27 +1,26 @@
 #include <stdio.h>
 
-double fibo(int n) {
-    int t1 = 1, t2 = 1, f = 1, i;
-    for (i = 3; i <= n; i++) {
-        f = t1 + t2;
-        t1 = t2;
-        t2 = f;
-    }
-    return f;
+int sumDigits(int n) {
+    int sum = 0; /* khởi tạo tổng */
+    do {
+        int soDu = n % 10; /* Get a digit at unit position */
+        n = n / 10;
+        sum += soDu;
+    } while (n > 0);
+    return sum;
 }
 
 int main() {
-    int n;
+    int n, s;
 
     do {
-        printf("Nhap n (n >= 1): ");
+        printf("Nhap so nguyen n (nhap n < 0 de thoat): ");
         scanf("%d", &n);
-        if (n < 1) {
-            printf("Vui long nhap so nguyen n >= 1!\n");
+        if (n >= 0) {
+            s = sumDigits(n);
+            printf("Tong cac chu so cua %d la: %d\n", n, s);
         }
-    } while (n < 1);
-
-    printf("So hang Fibonacci thu %d la: %.0lf\n", n, fibo(n));
+    } while (n >= 0);
 
     return 0;
 }
