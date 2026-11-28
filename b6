@@ -1,69 +1,60 @@
 #include <stdio.h>
+#include <ctype.h>
 #include <math.h>
 
-int prime(int n) {
-    if (n < 2) return 0;
-    int m = sqrt(n);
-    for (int i = 2; i <= m; i++) {
-        if (n % i == 0) return 0;
-    }
-    return 1;
+int isVowel(char c) {
+    char ch = tolower((unsigned char)c);
+    return (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u');
 }
 
-void printMinMaxDigits(int n) {
-    int remainder = n % 10;
-    n /= 10;
-    int min = remainder, max = remainder;
-
-    while (n > 0) {
-        remainder = n % 10;
-        n /= 10;
-        if (min > remainder) min = remainder;
-        if (max < remainder) max = remainder;
+long long sumDivisors(int n) {
+    long long sum = 0;
+    for (int i = 1; i <= n; i++) {
+        if (n % i == 0) sum += i;
     }
-    printf("Chu so nho nhat: %d, chu so lon nhat: %d\n", min, max);
+    return sum;
+}
+
+int isPerfectSquare(int n) {
+    if (n < 0) return 0;
+    int r = (int)sqrt(n);
+    return (r * r == n);
 }
 
 int main() {
-    int choice, n;
-
+    int choice;
     do {
-        printf("\n1- So nguyen to\n");
-        printf("2- In chu so min, max\n");
-        printf("3- Thoat\n");
-        printf("Chon chuc nang: ");
+        printf("\n--- MENU BAI 12 ---\n");
+        printf("1- Kiem tra ky tu co phai nguyen am hay khong\n");
+        printf("2- Tinh tong cac uoc so cua n\n");
+        printf("3- Kiem tra so nguyen co phai so chinh phuong hay khong\n");
+        printf("0- Thoat\n");
+        printf("Chon: ");
         scanf("%d", &choice);
 
-        switch (choice) {
-            case 1:
-                do {
-                    printf("Nhap so nguyen duong n: ");
-                    scanf("%d", &n);
-                } while (n <= 0);
-
-                if (prime(n) == 1)
-                    printf("%d la so nguyen to\n", n);
-                else
-                    printf("%d khong phai la so nguyen to\n", n);
-                break;
-
-            case 2:
-                do {
-                    printf("Nhap so nguyen duong n: ");
-                    scanf("%d", &n);
-                } while (n <= 0);
-
-                printMinMaxDigits(n);
-                break;
-
-            case 3:
-                printf("Thoat chuong trinh.\n");
-                break;
-
-            default:
-                printf("Lua chon khong hop le!\n");
+        if (choice == 1) {
+            char c;
+            printf("Nhap mot ky tu: ");
+            scanf(" %c", &c);
+            if (isVowel(c))
+                printf("'%c' la nguyen am.\n", c);
+            else
+                printf("'%c' khong phai la nguyen am.\n", c);
+        } else if (choice == 2) {
+            int n;
+            printf("Nhap so nguyen duong n: ");
+            scanf("%d", &n);
+            printf("Tong cac uoc so cua %d la: %lld\n", n, sumDivisors(n));
+        } else if (choice == 3) {
+            int n;
+            printf("Nhap so nguyen n: ");
+            scanf("%d", &n);
+            if (isPerfectSquare(n))
+                printf("%d la so chinh phuong.\n", n);
+            else
+                printf("%d khong phai la so chinh phuong.\n", n);
         }
-    } while (choice != 3);
+    } while (choice != 0);
 
     return 0;
 }
