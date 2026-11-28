@@ -1,60 +1,68 @@
 #include <stdio.h>
-#include <ctype.h>
-#include <math.h>
 
-int isVowel(char c) {
-    char ch = tolower((unsigned char)c);
-    return (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u');
-}
-
-long long sumDivisors(int n) {
-    long long sum = 0;
+void printFibonacci(int n) {
+    long long t1 = 1, t2 = 1, next;
+    printf("%d so hang dau tien cua day Fibonacci: ", n);
     for (int i = 1; i <= n; i++) {
-        if (n % i == 0) sum += i;
+        if (i == 1 || i == 2) {
+            printf("1 ");
+        } else {
+            next = t1 + t2;
+            printf("%lld ", next);
+            t1 = t2;
+            t2 = next;
+        }
     }
-    return sum;
+    printf("\n");
 }
 
-int isPerfectSquare(int n) {
-    if (n < 0) return 0;
-    int r = (int)sqrt(n);
-    return (r * r == n);
+int validDate(int d, int m, int y) {
+    int maxd = 31;
+    if (y < 1 || d < 1 || d > 31 || m < 1 || m > 12) return 0;
+    if (m == 4 || m == 6 || m == 9 || m == 11) maxd = 30;
+    else if (m == 2) {
+        if (y % 400 == 0 || (y % 4 == 0 && y % 100 != 0)) maxd = 29;
+        else maxd = 28;
+    }
+    return d <= maxd;
 }
 
 int main() {
     int choice;
     do {
-        printf("\n--- MENU BAI 12 ---\n");
-        printf("1- Kiem tra ky tu co phai nguyen am hay khong\n");
-        printf("2- Tinh tong cac uoc so cua n\n");
-        printf("3- Kiem tra so nguyen co phai so chinh phuong hay khong\n");
-        printf("0- Thoat\n");
-        printf("Chon: ");
+        printf("\n1- Fibonacci sequence\n");
+        printf("2- Check a date\n");
+        printf("3- Quit\n");
+        printf("Choose an operation: ");
         scanf("%d", &choice);
 
-        if (choice == 1) {
-            char c;
-            printf("Nhap mot ky tu: ");
-            scanf(" %c", &c);
-            if (isVowel(c))
-                printf("'%c' la nguyen am.\n", c);
-            else
-                printf("'%c' khong phai la nguyen am.\n", c);
-        } else if (choice == 2) {
-            int n;
-            printf("Nhap so nguyen duong n: ");
-            scanf("%d", &n);
-            printf("Tong cac uoc so cua %d la: %lld\n", n, sumDivisors(n));
-        } else if (choice == 3) {
-            int n;
-            printf("Nhap so nguyen n: ");
-            scanf("%d", &n);
-            if (isPerfectSquare(n))
-                printf("%d la so chinh phuong.\n", n);
-            else
-                printf("%d khong phai la so chinh phuong.\n", n);
+        switch (choice) {
+            case 1: {
+                int n;
+                do {
+                    printf("Nhap so nguyen duong n: ");
+                    scanf("%d", &n);
+                } while (n <= 0);
+                printFibonacci(n);
+                break;
+            }
+            case 2: {
+                int d, m, y;
+                printf("Nhap ngay thang nam (d m y): ");
+                scanf("%d%d%d", &d, &m, &y);
+                if (validDate(d, m, y))
+                    printf("Valid date\n");
+                else
+                    printf("Invalid date\n");
+                break;
+            }
+            case 3:
+                printf("Quit.\n");
+                break;
+            default:
+                printf("Invalid choice!\n");
         }
-    } while (choice != 0);
+    } while (choice != 3);
 
     return 0;
 }
