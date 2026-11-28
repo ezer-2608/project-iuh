@@ -1,31 +1,27 @@
 #include <stdio.h>
 
-// Khai báo hàm tính giai thừa như trong hình
-double factorial(int n) {
-    double p = 1;
-    int i;
-    for (i = 2; i <= n; i++) {
-        p *= i;
+double fibo(int n) {
+    int t1 = 1, t2 = 1, f = 1, i;
+    for (i = 3; i <= n; i++) {
+        f = t1 + t2;
+        t1 = t2;
+        t2 = f;
     }
-    return p;
+    return f;
 }
 
 int main() {
     int n;
-    double P;
 
-    // Vòng lặp kiểm tra điều kiện nhập (n >= 0)
     do {
-        printf("Nhap so nguyen duong n: ");
+        printf("Nhap n (n >= 1): ");
         scanf("%d", &n);
-        if (n < 0) {
-            printf("Vui long nhap n >= 0!\n");
+        if (n < 1) {
+            printf("Vui long nhap so nguyen n >= 1!\n");
         }
-    } while (n < 0);
+    } while (n < 1);
 
-    // Gọi hàm tính giai thừa và xuất kết quả
-    P = factorial(n);
-    printf("%d! = %.0lf\n", n, P);
+    printf("So hang Fibonacci thu %d la: %.0lf\n", n, fibo(n));
 
     return 0;
 }
