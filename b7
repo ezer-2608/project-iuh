@@ -1,29 +1,18 @@
 #include <stdio.h>
-#include <stdbool.h>
-#include <math.h>
 
 #define MAX 100
 
-bool laSNT(int x) {
-    if (x < 2) return false;
-    for (int i = 2; i <= sqrt(x); i++) {
-        if (x % i == 0) return false;
-    }
-    return true;
-}
-
-int tongSNT(int a[], int n) {
-    int tong = 0;
-    for (int i = 0; i < n; i++) {
-        if (laSNT(a[i])) {
-            tong += a[i];
+int viTriCuoiCung(int a[], int n, int x) {
+    for (int i = n - 1; i >= 0; i--) {
+        if (a[i] == x) {
+            return i; // Chỉ số từ 0; nếu tính vị trí từ 1 thì dùng i + 1
         }
     }
-    return tong;
+    return -1; // Không tìm thấy
 }
 
 int main() {
-    int a[MAX], n;
+    int a[MAX], n, x;
     printf("Nhap n: ");
     scanf("%d", &n);
     for (int i = 0; i < n; i++) {
@@ -31,6 +20,14 @@ int main() {
         scanf("%d", &a[i]);
     }
 
-    printf("Tong cac so nguyen to trong mang: %d\n", tongSNT(a, n));
+    printf("Nhap x can tim: ");
+    scanf("%d", &x);
+
+    int vt = viTriCuoiCung(a, n, x);
+    if (vt != -1)
+        printf("Vi tri cuoi cung (chi so) cua %d la: %d\n", x, vt);
+    else
+        printf("Khong tim thay %d trong mang.\n", x);
+
     return 0;
 }
