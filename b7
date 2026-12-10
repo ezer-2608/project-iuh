@@ -1,24 +1,15 @@
 #include <stdio.h>
-#include <stdbool.h>
-#include <math.h>
 
 #define MAX 100
 
-bool laSNT(int x) {
-    if (x < 2) return false;
-    for (int i = 2; i <= sqrt(x); i++) {
-        if (x % i == 0) return false;
-    }
-    return true;
-}
-
-int viTriSNTDauTien(int a[], int n) {
-    for (int i = 0; i < n; i++) {
-        if (laSNT(a[i])) {
-            return i; // Chỉ số từ 0; nếu tính từ 1 thì dùng i + 1
+int timMin(int a[], int n) {
+    int min = a[0];
+    for (int i = 1; i < n; i++) {
+        if (a[i] < min) {
+            min = a[i];
         }
     }
-    return -1;
+    return min;
 }
 
 int main() {
@@ -30,11 +21,6 @@ int main() {
         scanf("%d", &a[i]);
     }
 
-    int vt = viTriSNTDauTien(a, n);
-    if (vt != -1)
-        printf("Vi tri (chi so) so nguyen to dau tien la: %d\n", vt);
-    else
-        printf("Mang khong co so nguyen to.\n");
-
+    printf("So nho nhat trong mang la: %d\n", timMin(a, n));
     return 0;
 }
