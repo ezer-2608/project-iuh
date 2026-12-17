@@ -1,7 +1,7 @@
 #include <stdio.h>
 
 int main() {
-	float diemchuan, m1, m2, m3, kv = 0, dt = 0, tongdiem;
+	float diemchuan, m1, m2, m3, dckv = 0, dcdt = 0, tongdiem;
 	char khuvuc;
 	int doituong;
 	
@@ -19,35 +19,35 @@ int main() {
 	scanf("%d", &doituong);
 	
 	if (khuvuc == 'A') {
-		kv = 2;
+		dckv = 2;
 	}
 	else if (khuvuc == 'B') {
-		kv = 1;
+		dckv = 1;
 	}
 	else if (khuvuc == 'C') {
-		kv = 0.5;
+		dckv = 0.5;
 	}
 	else if (khuvuc == 'X') {
-		kv = 0;
+		dckv = 0;
 	}
 	
 	if (doituong == 1) {
-		dt = 2.5;
+		dcdt = 2.5;
 	}
 	else if (doituong == 2) {
-		dt = 1.5;
+		dcdt = 1.5;
 	}
 	else if (doituong == 3) {
-		dt = 1;
+		dcdt = 1;
 	}
 	else if (doituong == 2) {
-		dt = 0;
+		dcdt = 0;
 	}
 	
-	tongdiem = m1 + m2 + m3 + kv + dt;
+	tongdiem = m1 + m2 + m3 + dckv + dcdt;
 	
 	if (tongdiem >= diemchuan && m1 != 0 && m2 != 0 && m3 != 0) {
-		printf("Thi sinh da dau [%.1f]",tongdiem);
+		printf("Thi sinh da dau [%.1f]", tongdiem);
 	}
 	else {
 		printf("Thi sinh da rot [%.1f]", tongdiem);
