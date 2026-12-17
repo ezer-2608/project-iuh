@@ -1,0 +1,66 @@
+#include <stdio.h>
+#define MAX 10
+
+void nhapMang(int a[], int *n);
+void xuatMang(int a[], int n);
+int timMin(int a[], int n);
+int timMax(int a[], int n);
+int timUCLN(int a, int b);
+void sapXepGiam(int a[], int n);
+
+int main() {
+    int a[MAX], n = 0, chon;
+    do {
+        printf("\n1- Nhap mang\n2- Xuat mang\n3- Xuat UCLN(Min, Max)\n4- Sap xep giam\n5- Thoat\n");
+        do { printf("Chon (1-5): "); scanf("%d", &chon); } while (chon < 1 || chon > 5);
+
+        if (chon == 1) nhapMang(a, &n);
+        else if (chon == 5) printf("Thoat!\n");
+        else if (n == 0) printf("Mang rong! Nhap o muc 1 truoc.\n");
+        else if (chon == 2) xuatMang(a, n);
+        else if (chon == 3) {
+            int min = timMin(a, n), max = timMax(a, n);
+            printf("UCLN(%d, %d) = %d\n", min, max, timUCLN(min, max));
+        } else if (chon == 4) {
+            sapXepGiam(a, n);
+            xuatMang(a, n);
+        }
+    } while (chon != 5);
+    return 0;
+}
+
+void nhapMang(int a[], int *n) {
+    do { printf("Nhap n (1-%d): ", MAX); scanf("%d", n); } while (*n < 1 || *n > MAX);
+    for (int i = 0; i < *n; i++)
+        do { printf("a[%d] (chia het 3): ", i); scanf("%d", &a[i]); } while (a[i] % 3 != 0);
+}
+
+void xuatMang(int a[], int n) {
+    for (int i = 0; i < n; i++) printf("%d ", a[i]);
+    printf("\n");
+}
+
+int timMin(int a[], int n) {
+    int min = a[0];
+    for (int i = 1; i < n; i++) if (a[i] < min) min = a[i];
+    return min;
+}
+
+int timMax(int a[], int n) {
+    int max = a[0];
+    for (int i = 1; i < n; i++) if (a[i] > max) max = a[i];
+    return max;
+}
+
+int timUCLN(int a, int b) {
+    if (a < 0) a = -a;
+    if (b < 0) b = -b;
+    while (b) { int r = a % b; a = b; b = r; }
+    return a;
+}
+
+void sapXepGiam(int a[], int n) {
+    for (int i = 0; i < n - 1; i++)
+        for (int j = i + 1; j < n; j++)
+            if (a[i] < a[j]) { int t = a[i]; a[i] = a[j]; a[j] = t; }
+}
